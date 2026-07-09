@@ -1,0 +1,97 @@
+Metadata-Version: 2.4
+Name: production-mcp-server
+Version: 0.1.0
+Summary: A modular MCP server for productivity and automation tools
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: mcp<2.0.0,>=1.0.0
+Requires-Dist: python-dotenv<2.0.0,>=1.0.0
+Requires-Dist: requests<3.0.0,>=2.31.0
+Provides-Extra: documents
+Requires-Dist: pypdf<5.0.0,>=4.0.0; extra == "documents"
+Requires-Dist: python-docx<2.0.0,>=1.1.0; extra == "documents"
+Requires-Dist: pandas<3.0.0,>=2.2.0; extra == "documents"
+Requires-Dist: openpyxl<4.0.0,>=3.1.0; extra == "documents"
+Provides-Extra: github
+Requires-Dist: GitPython<4.0.0,>=3.1.0; extra == "github"
+Provides-Extra: all
+Requires-Dist: Flask<4.0.0,>=3.0.0; extra == "all"
+Requires-Dist: pypdf<5.0.0,>=4.0.0; extra == "all"
+Requires-Dist: python-docx<2.0.0,>=1.1.0; extra == "all"
+Requires-Dist: pandas<3.0.0,>=2.2.0; extra == "all"
+Requires-Dist: openpyxl<4.0.0,>=3.1.0; extra == "all"
+Requires-Dist: GitPython<4.0.0,>=3.1.0; extra == "all"
+Dynamic: license-file
+
+# Production-Ready MCP Server (Python)
+
+This repository provides a modular MCP server for connecting Claude Desktop and other MCP-compatible clients to productivity, automation, and local workflow tools.
+
+## Implemented capabilities
+
+The server currently includes tools for:
+
+- Gmail helpers and message search support
+- Calendar scheduling and conflict checking
+- Calculator and unit-conversion operations
+- Document reading and summarization for text, PDF, DOCX, CSV, and XLSX files
+- Safe filesystem operations
+- Python snippet execution and debugging helpers
+- SQLite-backed memory for preferences and session history
+- GitHub repository analysis and basic git operations
+- Web search integration with provider-based abstraction
+- LLM text generation and summarization via Ollama, OpenAI, Gemini, or Claude
+
+## Project layout
+
+```text
+server.py
+config.py
+requirements.txt
+pyproject.toml
+README.md
+LICENSE
+.gitignore
+.env.example
+tools/
+services/
+database/
+utils/
+logs/
+tests/
+```
+
+## Getting started
+
+1. Create and activate a Python 3.12+ virtual environment.
+2. Install dependencies:
+   - `pip install -r requirements.txt`
+   - or `pip install -e .`
+3. Copy `.env.example` to `.env` and adjust the values for your environment.
+4. Start the server:
+   - `python server.py`
+
+## Configuration
+
+The server reads configuration from environment variables and the `.env` file. Key settings include:
+
+- `MCP_HOST` and `MCP_PORT`
+- `LOG_LEVEL`
+- `DB_PATH` and `LOG_DIR`
+- `LLM_PROVIDER`, `LLM_MODEL`, and `LLM_API_BASE_URL`
+- Optional credentials for Gmail, Calendar, GitHub, and search providers
+
+## Testing
+
+Run the test suite with:
+
+```bash
+pytest -q
+```
+
+## Notes
+
+- Some integrations are optional and require additional packages or provider credentials.
+- The server degrades gracefully when optional dependencies are unavailable.
+- For real LLM provider access, set the relevant API key environment variable and choose the matching provider.
